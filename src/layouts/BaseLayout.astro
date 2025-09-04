@@ -1,0 +1,62 @@
+---
+import { ViewTransitions } from 'astro:transitions';
+import '@/styles/tailwind.css';
+
+export interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description } = Astro.props;
+
+const siteTitle = title
+  ? `${title} - Maxim Birulia`
+  : 'Maxim Birulia - Software designer at day, leather crafter at night';
+
+const siteDescription = description || '';
+---
+
+<!doctype html>
+<html lang="en" class="h-full antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content={siteDescription} />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <title>{siteTitle}</title>
+
+    <!-- RSS Feed -->
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="RSS Feed"
+      href="/rss.xml"
+    />
+
+    <ViewTransitions />
+
+    <!-- Theme script to prevent flash of unstyled content -->
+    <script is:inline>
+      function getThemePreference() {
+        if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
+          return localStorage.getItem('theme');
+        }
+        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+
+      function updateTheme() {
+        const theme = getThemePreference();
+        document.documentElement.classList.toggle('dark', theme === 'dark');
+      }
+
+      updateTheme();
+
+      document.addEventListener('astro:after-swap', updateTheme);
+    </script>
+  </head>
+  <body class="flex h-full bg-zinc-50 dark:bg-black">
+    <div class="flex w-full">
+      <slot />
+    </div>
+  </body>
+</html>

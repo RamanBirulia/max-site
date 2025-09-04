@@ -1,6 +1,6 @@
 'use client'
 
-import { ReactNode } from 'react'
+import { ReactNode, useState, useEffect } from 'react'
 import { ThemeVariant, useThemeVariant } from '@/hooks/useThemeVariant'
 
 interface ThemeContentProps {
@@ -10,8 +10,33 @@ interface ThemeContentProps {
 
 export function ThemeContent({ light, dark }: ThemeContentProps) {
   const themeVariant = useThemeVariant()
+  const [isTransitioning, setIsTransitioning] = useState(false)
+  const [previousTheme, setPreviousTheme] = useState(themeVariant)
 
-  return <>{themeVariant === ThemeVariant.LIGHT ? light : dark}</>
+  useEffect(() => {
+    if (previousTheme !== themeVariant) {
+      setIsTransitioning(true)
+
+      const timer = setTimeout(() => {
+        setIsTransitioning(false)
+        setPreviousTheme(themeVariant)
+      }, 200)
+
+      return () => clearTimeout(timer)
+    }
+  }, [themeVariant, previousTheme])
+
+  const currentContent = themeVariant === ThemeVariant.LIGHT ? light : dark
+
+  return (
+    <div
+      className={`transition-all duration-400 ease-out ${
+        isTransitioning ? 'scale-[0.99] opacity-90' : 'scale-100 opacity-100'
+      }`}
+    >
+      {currentContent}
+    </div>
+  )
 }
 
 /**

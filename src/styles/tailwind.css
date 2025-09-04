@@ -1,36 +1,194 @@
-@import 'tailwindcss';
-@import './prism.css' layer(components);
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+@import './prism.css';
 
-@plugin '@tailwindcss/typography';
-@config '../../typography.ts';
+/* Theme transition animations */
+:root {
+  --theme-transition-duration: 0.4s;
+  --theme-transition-timing: cubic-bezier(0.4, 0, 0.2, 1);
+}
 
-@custom-variant dark (&:where(.dark, .dark *));
+/* Respect prefers-reduced-motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --theme-transition-duration: 0.1s;
+  }
 
-@theme {
-  --text-xs: 0.8125rem;
-  --text-xs--line-height: 1.5rem;
-  --text-sm: 0.875rem;
-  --text-sm--line-height: 1.5rem;
-  --text-base: 1rem;
-  --text-base--line-height: 1.75rem;
-  --text-lg: 1.125rem;
-  --text-lg--line-height: 1.75rem;
-  --text-xl: 1.25rem;
-  --text-xl--line-height: 2rem;
-  --text-2xl: 1.5rem;
-  --text-2xl--line-height: 2rem;
-  --text-3xl: 1.875rem;
-  --text-3xl--line-height: 2.25rem;
-  --text-4xl: 2rem;
-  --text-4xl--line-height: 2.5rem;
-  --text-5xl: 3rem;
-  --text-5xl--line-height: 3.5rem;
-  --text-6xl: 3.75rem;
-  --text-6xl--line-height: 1;
-  --text-7xl: 4.5rem;
-  --text-7xl--line-height: 1;
-  --text-8xl: 6rem;
-  --text-8xl--line-height: 1;
-  --text-9xl: 8rem;
-  --text-9xl--line-height: 1;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .theme-toggle {
+    animation: none !important;
+  }
+}
+
+/* Global theme transitions */
+* {
+  transition:
+    background-color var(--theme-transition-duration)
+      var(--theme-transition-timing),
+    border-color var(--theme-transition-duration) var(--theme-transition-timing),
+    color var(--theme-transition-duration) var(--theme-transition-timing),
+    fill var(--theme-transition-duration) var(--theme-transition-timing),
+    stroke var(--theme-transition-duration) var(--theme-transition-timing),
+    opacity var(--theme-transition-duration) var(--theme-transition-timing),
+    box-shadow var(--theme-transition-duration) var(--theme-transition-timing),
+    backdrop-filter var(--theme-transition-duration)
+      var(--theme-transition-timing);
+}
+
+/* Ensure smooth theme transitions without jank */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    transition: background-color var(--theme-transition-duration)
+      var(--theme-transition-timing);
+  }
+}
+
+/* Smooth body background transition */
+html,
+body {
+  transition: background-color var(--theme-transition-duration)
+    var(--theme-transition-timing);
+}
+
+/* Enhanced transitions for interactive elements */
+button,
+a,
+input,
+textarea {
+  transition:
+    background-color var(--theme-transition-duration)
+      var(--theme-transition-timing),
+    border-color var(--theme-transition-duration) var(--theme-transition-timing),
+    color var(--theme-transition-duration) var(--theme-transition-timing),
+    box-shadow var(--theme-transition-duration) var(--theme-transition-timing),
+    transform 0.2s var(--theme-transition-timing),
+    scale 0.2s var(--theme-transition-timing);
+}
+
+/* Disable transitions for elements that shouldn't animate during interaction */
+*:focus,
+*:focus-visible,
+*:focus-within,
+input:focus,
+textarea:focus,
+select:focus {
+  transition:
+    background-color var(--theme-transition-duration)
+      var(--theme-transition-timing),
+    border-color var(--theme-transition-duration) var(--theme-transition-timing),
+    color var(--theme-transition-duration) var(--theme-transition-timing),
+    box-shadow 0.15s ease !important;
+}
+
+/* Special handling for images and media */
+img,
+video,
+canvas {
+  transition:
+    opacity var(--theme-transition-duration) var(--theme-transition-timing),
+    filter var(--theme-transition-duration) var(--theme-transition-timing);
+}
+
+/* SVG icons smooth transitions */
+svg {
+  transition:
+    fill var(--theme-transition-duration) var(--theme-transition-timing),
+    stroke var(--theme-transition-duration) var(--theme-transition-timing),
+    opacity var(--theme-transition-duration) var(--theme-transition-timing),
+    transform 0.3s var(--theme-transition-timing);
+}
+
+/* Wave animation keyframes for theme transitions */
+@keyframes themeWave {
+  0% {
+    transform: scale(0) rotate(0deg);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.5) rotate(180deg);
+    opacity: 0.4;
+  }
+  100% {
+    transform: scale(3) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes particleFloat {
+  0% {
+    transform: translateY(0px) scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: translateY(-20px) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-40px) scale(0);
+    opacity: 0;
+  }
+}
+
+@keyframes themeGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 rgba(20, 184, 166, 0);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(20, 184, 166, 0.3);
+  }
+}
+
+/* Theme switch animation keyframes */
+@keyframes theme-fade-in {
+  0% {
+    opacity: 0.7;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes theme-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* Theme toggle button specific animations */
+.theme-toggle {
+  animation: theme-fade-in 0.3s ease-out;
+}
+
+.theme-toggle:active {
+  animation: theme-pulse 0.2s ease-in-out;
+}
+
+/* Smooth transitions for cards and containers */
+.card,
+.container,
+[class*='rounded'],
+[class*='shadow'] {
+  transition:
+    background-color var(--theme-transition-duration)
+      var(--theme-transition-timing),
+    border-color var(--theme-transition-duration) var(--theme-transition-timing),
+    box-shadow var(--theme-transition-duration) var(--theme-transition-timing),
+    backdrop-filter var(--theme-transition-duration)
+      var(--theme-transition-timing);
 }

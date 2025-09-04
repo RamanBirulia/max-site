@@ -1,0 +1,32 @@
+---
+import { Container } from '@/components/Container';
+import HeaderClient from '@/components/HeaderClient';
+
+// Get current path for active link styling
+const currentPath = Astro.url.pathname;
+const isHomePage = currentPath === '/';
+---
+
+<HeaderClient client:load isHomePage={isHomePage} currentPath={currentPath} />
+
+{isHomePage && (
+  <div
+    class="flex-none"
+    style="height: var(--content-offset)"
+  />
+)}
+
+<style>
+  :root {
+    --header-height: 4rem;
+    --header-mb: 0px;
+    --header-position: sticky;
+    --header-inner-position: static;
+    --header-top: 0px;
+    --avatar-top: 0px;
+    --content-offset: 4rem;
+    --avatar-image-transform: translate3d(0, 0, 0) scale(1);
+    --avatar-border-transform: translate3d(0, 0, 0) scale(1);
+    --avatar-border-opacity: 0;
+  }
+</style>
