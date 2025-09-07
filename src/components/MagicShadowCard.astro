@@ -1,0 +1,88 @@
+---
+export interface Props {
+  class?: string;
+  style?: string;
+}
+
+const { class: className, style, ...rest } = Astro.props;
+---
+
+<div class={`magic-card ${className || ''}`} style={style} {...rest}>
+  <slot />
+</div>
+
+<style>
+  @property --rotate {
+    syntax: "<angle>";
+    initial-value: 132deg;
+    inherits: false;
+  }
+
+  .magic-card {
+    position: relative;
+    border-radius: 1rem;
+    padding: 2px;
+    background: transparent;
+    cursor: default;
+    display: inline-block;
+  }
+
+  .magic-card::before {
+    content: "";
+    width: 103%;
+    height: 101.5%;
+    border-radius: 1.125rem;
+    background-image: linear-gradient(
+      var(--rotate),
+      #a855f7,
+      #6366f1 43%,
+      #3730a3
+    );
+    position: absolute;
+    z-index: -1;
+    top: -0.75%;
+    left: -1.5%;
+    animation: spin 3s linear infinite;
+  }
+
+  .magic-card::after {
+    position: absolute;
+    content: "";
+    top: 20%;
+    left: 0;
+    right: 0;
+    z-index: -1;
+    height: 100%;
+    width: 100%;
+    margin: 0 auto;
+    transform: scale(0.75);
+    filter: blur(1.5rem);
+    background-image: linear-gradient(
+      var(--rotate),
+      #a855f7,
+      #6366f1 43%,
+      #3730a3
+    );
+    opacity: 0.8;
+    transition: opacity 0.5s;
+    animation: spin 3s linear infinite;
+  }
+
+  .magic-card:hover::before {
+    animation: spin 1.5s linear infinite;
+  }
+
+  .magic-card:hover::after {
+    animation: spin 1.5s linear infinite;
+    opacity: 1;
+  }
+
+  @keyframes spin {
+    0% {
+      --rotate: 0deg;
+    }
+    100% {
+      --rotate: 360deg;
+    }
+  }
+</style>
