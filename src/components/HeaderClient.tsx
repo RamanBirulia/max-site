@@ -10,6 +10,7 @@ import {
 } from '@headlessui/react'
 
 import { Container } from '@/components/Container'
+import { setTheme, getThemePreference, getResolvedTheme } from '@/lib/theme-utils'
 import avatarImage from '@/images/avatar.jpg'
 
 interface HeaderClientProps {
@@ -201,22 +202,19 @@ function Avatar({
 }
 
 function ThemeToggle() {
-  const [theme, setTheme] = useState<string>('system')
+  const [currentTheme, setCurrentTheme] = useState<string>('system')
   const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
     setMounted(true)
-    const stored = localStorage.getItem('theme')
-    if (stored) {
-      setTheme(stored)
-    }
+    setCurrentTheme(getThemePreference())
   }, [])
 
   const toggleTheme = () => {
-    const newTheme = theme === 'light' ? 'dark' : 'light'
+    const resolvedTheme = getResolvedTheme()
+    const newTheme = resolvedTheme === 'light' ? 'dark' : 'light'
     setTheme(newTheme)
-    localStorage.setItem('theme', newTheme)
-    document.documentElement.classList.toggle('dark', newTheme === 'dark')
+    setCurrentTheme(newTheme)
   }
 
   if (!mounted) return null
@@ -226,7 +224,7 @@ function ThemeToggle() {
       type="button"
       onClick={toggleTheme}
       className="group rounded-full bg-white/90 px-3 py-2 shadow-lg ring-1 ring-zinc-900/5 backdrop-blur transition dark:bg-zinc-800/90 dark:ring-white/10 dark:hover:ring-white/20"
-      aria-label="Toggle theme"
+      aria-label={`Switch to ${getResolvedTheme() === 'light' ? 'dark' : 'light'} theme`}
     >
       <svg
         viewBox="0 0 24 24"

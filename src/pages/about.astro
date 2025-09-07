@@ -1,65 +1,13 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Layout from '@/components/Layout.astro';
+import ThemeAwareContent from '@/components/ThemeAwareContent.astro';
 import AboutLight from '@/components/AboutLight.astro';
 import AboutDark from '@/components/AboutDark.astro';
 ---
 
 <BaseLayout title="About" description="I'm Maxim Birulia, a software designer and leathercrafter.">
   <Layout>
-    <!-- Light theme content -->
-    <div id="light-theme-content" class="block dark:hidden">
-      <AboutLight />
-    </div>
-
-    <!-- Dark theme content -->
-    <div id="dark-theme-content" class="hidden dark:block">
-      <AboutDark />
-    </div>
+    <ThemeAwareContent lightComponent={AboutLight} darkComponent={AboutDark} />
   </Layout>
 </BaseLayout>
-
-<script>
-  function updateThemeContent() {
-    const lightContent = document.getElementById('light-theme-content');
-    const darkContent = document.getElementById('dark-theme-content');
-    const isDark = document.documentElement.classList.contains('dark');
-
-    if (lightContent && darkContent) {
-      if (isDark) {
-        lightContent.style.display = 'none';
-        darkContent.style.display = 'block';
-      } else {
-        lightContent.style.display = 'block';
-        darkContent.style.display = 'none';
-      }
-    }
-  }
-
-  // Initialize on page load
-  updateThemeContent();
-
-  // Listen for theme changes
-  const observer = new MutationObserver((mutations) => {
-    mutations.forEach((mutation) => {
-      if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
-        updateThemeContent();
-      }
-    });
-  });
-
-  observer.observe(document.documentElement, {
-    attributes: true,
-    attributeFilter: ['class']
-  });
-
-  // Reinitialize after Astro page transitions
-  document.addEventListener('astro:after-swap', () => {
-    updateThemeContent();
-  });
-
-  // Cleanup before page transitions
-  document.addEventListener('astro:before-preparation', () => {
-    observer.disconnect();
-  });
-</script>

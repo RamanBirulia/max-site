@@ -1,0 +1,123 @@
+---
+export interface Props {
+  lightComponent?: any;
+  darkComponent?: any;
+  class?: string;
+}
+
+const { lightComponent: LightComponent, darkComponent: DarkComponent, class: className } = Astro.props;
+---
+
+<div class={className}>
+  <!-- Light theme content -->
+  {LightComponent && (
+    <div id="light-theme-content" class="block dark:hidden">
+      <LightComponent />
+    </div>
+  )}
+
+  <!-- Dark theme content -->
+  {DarkComponent && (
+    <div id="dark-theme-content" class="hidden dark:block">
+      <DarkComponent />
+    </div>
+  )}
+
+  <!-- Slot for inline content -->
+  <div class="light-content block dark:hidden">
+    <slot name="light" />
+  </div>
+
+  <div class="dark-content hidden dark:block">
+    <slot name="dark" />
+  </div>
+</div>
+
+<script>
+  function initThemeAwareContent() {
+    function updateThemeContent() {
+      // Handle component-based content
+      const lightContent = document.getElementById('light-theme-content');
+      const darkContent = document.getElementById('dark-theme-content');
+
+      // Handle slot-based content
+      const lightSlots = document.querySelectorAll('.light-content');
+      const darkSlots = document.querySelectorAll('.dark-content');
+
+      const isDark = document.documentElement.classList.contains('dark');
+
+      // Update component-based content
+      if (lightContent && darkContent) {
+        if (isDark) {
+          lightContent.style.display = 'none';
+          darkContent.style.display = 'block';
+        } else {
+          lightContent.style.display = 'block';
+          darkContent.style.display = 'none';
+        }
+      }
+
+      // Update slot-based content
+      lightSlots.forEach(element => {
+        (element as HTMLElement).style.display = isDark ? 'none' : 'block';
+      });
+
+      darkSlots.forEach(element => {
+        (element as HTMLElement).style.display = isDark ? 'block' : 'none';
+      });
+    }
+
+    // Initialize on load
+    updateThemeContent();
+
+    // Listen for theme changes via MutationObserver
+    const observer = new MutationObserver((mutations) => {
+      mutations.forEach((mutation) => {
+        if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
+          updateThemeContent();
+        }
+      });
+    });
+
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['class']
+    });
+
+    // Store observer reference for cleanup
+    (window as any)._themeContentObserver = observer;
+
+    // Update on custom theme change events (backup method)
+    window.addEventListener('theme-changed', updateThemeContent);
+  }
+
+  // Cleanup function
+  function cleanupThemeAwareContent() {
+    if ((window as any)._themeContentObserver) {
+      (window as any)._themeContentObserver.disconnect();
+      (window as any)._themeContentObserver = null;
+    }
+    window.removeEventListener('theme-changed', initThemeAwareContent);
+  }
+
+  // Initialize immediately
+  initThemeAwareContent();
+
+  // Reinitialize after Astro page transitions
+  document.addEventListener('astro:after-swap', () => {
+    // Small delay to ensure DOM is ready
+    setTimeout(() => {
+      initThemeAwareContent();
+    }, 50);
+  });
+
+  // Cleanup before page transitions
+  document.addEventListener('astro:before-preparation', cleanupThemeAwareContent);
+
+  // Also handle page visibility change (for cases where user comes back to tab)
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) {
+      setTimeout(initThemeAwareContent, 50);
+    }
+  });
+</script>
