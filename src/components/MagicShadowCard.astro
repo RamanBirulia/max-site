@@ -63,9 +63,9 @@ const { class: className, style, ...rest } = Astro.props;
       #6366f1 43%,
       #3730a3
     );
-    opacity: 0.8;
-    transition: opacity 0.5s;
-    animation: spin 3s linear infinite;
+    opacity: var(--shadow-opacity);
+    transition: opacity 100ms ease-out;
+    animation: spin 5s linear infinite;
   }
 
   .magic-card:hover::before {
