@@ -1,0 +1,108 @@
+---
+/**
+ * GlowingText component - Creates a magical glowing text effect that matches the MagicShadowCard colors
+ *
+ * @example
+ * Basic usage:
+ * <GlowingText text="Maxim Birulia" />
+ *
+ * @example
+ * With custom intensity and classes:
+ * <GlowingText text="Hello World" intensity="medium" class="text-4xl font-bold" />
+ *
+ * @example
+ * Low intensity for subtle effects:
+ * <GlowingText text="Subtitle" intensity="low" class="text-lg" />
+ */
+export interface Props {
+  text: string;
+  class?: string;
+  intensity?: 'low' | 'medium' | 'high';
+}
+
+const { text, class: className, intensity = 'high' } = Astro.props;
+
+// Get intensity-based opacity values
+const getIntensityValues = (level: string) => {
+  switch (level) {
+    case 'low':
+      return { opacity: 0.6, blurIntensity: 0.5 };
+    case 'medium':
+      return { opacity: 0.8, blurIntensity: 0.7 };
+    case 'high':
+    default:
+      return { opacity: 1, blurIntensity: 1 };
+  }
+};
+
+const { opacity, blurIntensity } = getIntensityValues(intensity);
+---
+
+<span class={`glowing-text ${className || ''}`} data-intensity={intensity}>
+  {text}
+</span>
+
+<style define:vars={{ opacity, blurIntensity }}>
+  .glowing-text {
+    color: #fff;
+    text-shadow:
+      0 0 7px #fff,
+      0 0 10px #fff,
+      0 0 21px #fff,
+      0 0 42px #a855f7,
+      0 0 82px #a855f7,
+      0 0 92px #6366f1,
+      0 0 102px #6366f1,
+      0 0 151px #3730a3;
+    animation: magic-glow-flicker 4.5s infinite alternate;
+    display: inline-block;
+  }
+
+  /* Magic glow flickering animation - matching MagicShadowCard colors */
+  @keyframes magic-glow-flicker {
+    0%, 18%, 22%, 25%, 53%, 57%, 100% {
+      text-shadow:
+        calc(0px * var(--blurIntensity)) calc(0px * var(--blurIntensity)) calc(4px * var(--blurIntensity)) rgba(255, 255, 255, var(--opacity)),
+        calc(0px * var(--blurIntensity)) calc(0px * var(--blurIntensity)) calc(11px * var(--blurIntensity)) rgba(255, 255, 255, var(--opacity)),
+        calc(0px * var(--blurIntensity)) calc(0px * var(--blurIntensity)) calc(19px * var(--blurIntensity)) rgba(255, 255, 255, var(--opacity)),
+        calc(0px * var(--blurIntensity)) calc(0px * var(--blurIntensity)) calc(40px * var(--blurIntensity)) rgba(168, 85, 247, var(--opacity)),
+        calc(0px * var(--blurIntensity)) calc(0px * var(--blurIntensity)) calc(80px * var(--blurIntensity)) rgba(168, 85, 247, var(--opacity)),
+        calc(0px * var(--blurIntensity)) calc(0px * var(--blurIntensity)) calc(90px * var(--blurIntensity)) rgba(99, 102, 241, var(--opacity)),
+        calc(0px * var(--blurIntensity)) calc(0px * var(--blurIntensity)) calc(100px * var(--blurIntensity)) rgba(99, 102, 241, var(--opacity)),
+        calc(0px * var(--blurIntensity)) calc(0px * var(--blurIntensity)) calc(150px * var(--blurIntensity)) rgba(55, 48, 163, var(--opacity));
+    }
+
+    20%, 24%, 55% {
+      text-shadow: none;
+    }
+  }
+
+  /* Respect reduced motion preference */
+  @media (prefers-reduced-motion: reduce) {
+    .glowing-text {
+      animation: none !important;
+      text-shadow:
+        0 0 4px rgba(255, 255, 255, var(--opacity)),
+        0 0 11px rgba(255, 255, 255, var(--opacity)),
+        0 0 19px rgba(255, 255, 255, var(--opacity)),
+        0 0 40px rgba(168, 85, 247, var(--opacity)),
+        0 0 80px rgba(168, 85, 247, var(--opacity)),
+        0 0 90px rgba(99, 102, 241, var(--opacity)),
+        0 0 100px rgba(99, 102, 241, var(--opacity)),
+        0 0 150px rgba(55, 48, 163, var(--opacity));
+    }
+  }
+
+  /* Intensity variations */
+  .glowing-text[data-intensity="low"] {
+    animation-duration: 6s;
+  }
+
+  .glowing-text[data-intensity="medium"] {
+    animation-duration: 5s;
+  }
+
+  .glowing-text[data-intensity="high"] {
+    animation-duration: 4.5s;
+  }
+</style>

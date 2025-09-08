@@ -1,6 +1,7 @@
 ---
 import { Container } from '@/components/Container';
 import MagicShadowCard from '@/components/MagicShadowCard.astro';
+import GlowingText from '@/components/GlowingText.astro';
 import portraitImage from '@/images/portrait.jpg';
 
 interface Props {
@@ -26,9 +27,14 @@ const { t } = Astro.props;
       </div>
     </div>
     <div class="lg:order-first lg:row-span-2">
-      <h1 class="text-4xl font-bold tracking-tight text-zinc-100 sm:text-5xl">
-        {t('about.titleDark')} <br />{t('about.subtitleDark')}
-      </h1>
+      <div>
+        <h1 class="text-6xl font-bold tracking-tight text-zinc-100">
+          {t('about.titleDark')} <GlowingText text={t('about.nameDark')} />{t('about.titleDarkEnd')}
+        </h1>
+        <h2 class="text-5xl font-bold tracking-tight text-zinc-100 mt-4">
+          {t('about.subtitleDark')}
+        </h2>
+      </div>
       <div class="mt-6 space-y-7 text-base text-zinc-300">
         <p>
           {t('about.paragraph1Dark')}

@@ -23,9 +23,14 @@ const { t } = Astro.props;
       </div>
     </div>
     <div class="lg:order-first lg:row-span-2">
-      <h1 class="text-4xl font-bold tracking-tight text-zinc-800 sm:text-5xl dark:text-zinc-100">
-        {t('about.title')} <br />{t('about.subtitle')}
-      </h1>
+      <div>
+        <h1 class="text-6xl font-bold tracking-tight text-zinc-800 dark:text-zinc-100">
+          {t('about.title')} {t('about.name')}{t('about.titleEnd')}
+        </h1>
+        <h2 class="text-5xl font-bold tracking-tight text-zinc-800 dark:text-zinc-100 mt-4">
+          {t('about.subtitle')}
+        </h2>
+      </div>
       <div class="mt-6 space-y-7 text-base text-zinc-600 dark:text-zinc-400">
         <p>
           {t('about.paragraph1')}
