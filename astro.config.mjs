@@ -9,6 +9,13 @@ import remarkGfm from 'remark-gfm'
 // https://astro.build/config
 export default defineConfig({
   site: 'https://example.com', // Replace with your actual site URL
+  i18n: {
+    defaultLocale: 'en',
+    locales: ['en', 'ru', 'ru-genz'],
+    routing: {
+      prefixDefaultLocale: false
+    }
+  },
   integrations: [
     mdx({
       remarkPlugins: [remarkGfm],

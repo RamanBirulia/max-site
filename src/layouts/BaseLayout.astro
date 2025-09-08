@@ -17,7 +17,7 @@ const siteDescription = description || '';
 ---
 
 <!doctype html>
-<html lang="en" class="h-full antialiased">
+<html lang="en" class="h-full antialiased" data-lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="description" content={siteDescription} />
@@ -89,6 +89,52 @@ const siteDescription = description || '';
         if (!document.hidden) {
           setTimeout(updateTheme, 50);
         }
+      });
+    </script>
+
+    <!-- Language initialization script -->
+    <script is:inline>
+      function getCurrentLanguageFromUrl() {
+        const pathname = window.location.pathname;
+        const segments = pathname.split('/').filter(Boolean);
+        const languages = ['en', 'ru', 'ru-genz'];
+
+        if (segments.length > 0 && languages.includes(segments[0])) {
+          return segments[0];
+        }
+        return 'en';
+      }
+
+      function getStoredLanguage() {
+        if (typeof localStorage !== 'undefined') {
+          const stored = localStorage.getItem('preferred-language');
+          const languages = ['en', 'ru', 'ru-genz'];
+          return stored && languages.includes(stored) ? stored : 'en';
+        }
+        return 'en';
+      }
+
+      function initializeLanguage() {
+        const urlLang = getCurrentLanguageFromUrl();
+        const storedLang = getStoredLanguage();
+        const currentLang = urlLang !== 'en' ? urlLang : storedLang;
+
+        // Set global variable for React components
+        window.__CURRENT_LANG__ = currentLang;
+
+        // Set data attribute on html element
+        document.documentElement.setAttribute('data-lang', currentLang);
+
+        // Store in localStorage
+        if (typeof localStorage !== 'undefined') {
+          localStorage.setItem('preferred-language', currentLang);
+        }
+      }
+
+      initializeLanguage();
+
+      document.addEventListener('astro:after-swap', () => {
+        setTimeout(initializeLanguage, 10);
       });
     </script>
   </head>

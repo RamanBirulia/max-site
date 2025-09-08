@@ -1,0 +1,33 @@
+---
+import { getCurrentLanguage, useTranslations } from '@/i18n';
+
+interface Props {
+  lightComponent: any;
+  darkComponent: any;
+}
+
+const { lightComponent: LightComponent, darkComponent: DarkComponent } = Astro.props;
+
+// Get current language from URL or default
+const currentLang = getCurrentLanguage(Astro.url);
+const { t } = useTranslations(currentLang);
+
+// Pass translations to components
+const translationProps = { t, lang: currentLang };
+---
+
+<script>
+  // Store current language in a global variable for client-side components
+  if (typeof window !== 'undefined') {
+    (window as any).__CURRENT_LANG__ = document.documentElement.getAttribute('data-lang') || 'en';
+  }
+</script>
+
+<div data-lang={currentLang}>
+  <div class="block dark:hidden">
+    <LightComponent {...translationProps} />
+  </div>
+  <div class="hidden dark:block">
+    <DarkComponent {...translationProps} />
+  </div>
+</div>

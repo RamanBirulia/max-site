@@ -1,13 +1,13 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Layout from '@/components/Layout.astro';
-import ThemeAwareContent from '@/components/ThemeAwareContent.astro';
+import WithTranslations from '@/components/WithTranslations.astro';
 import AboutLight from '@/components/AboutLight.astro';
 import AboutDark from '@/components/AboutDark.astro';
 ---
 
 <BaseLayout title="About" description="I'm Maxim Birulia, a software designer and leathercrafter.">
   <Layout>
-    <ThemeAwareContent lightComponent={AboutLight} darkComponent={AboutDark} />
+    <WithTranslations lightComponent={AboutLight} darkComponent={AboutDark} />
   </Layout>
 </BaseLayout>

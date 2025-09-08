@@ -10,7 +10,9 @@ import {
 } from '@headlessui/react'
 
 import { Container } from '@/components/Container'
-import { setTheme, getThemePreference, getResolvedTheme } from '@/lib/theme-utils'
+import { setTheme, getResolvedTheme } from '@/lib/theme-utils'
+import LanguageToggle from '@/components/LanguageToggle'
+import { useTranslations } from '@/i18n'
 import avatarImage from '@/images/avatar.jpg'
 
 interface HeaderClientProps {
@@ -25,20 +27,6 @@ function CloseIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
         d="m17.25 6.75-10.5 10.5M6.75 6.75l10.5 10.5"
         fill="none"
         stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  )
-}
-
-function ChevronDownIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
-  return (
-    <svg viewBox="0 0 8 6" aria-hidden="true" {...props}>
-      <path
-        d="M1.75 1.75 4 4.25l2.25-2.5"
-        fill="none"
         strokeWidth="1.5"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -64,13 +52,23 @@ function MobileNavItem({
 }
 
 function MobileNavigation(
-  props: React.ComponentPropsWithoutRef<typeof Popover>,
+  props: React.ComponentPropsWithoutRef<typeof Popover> & { t: (key: string) => string; currentLang: string },
 ) {
+  const { t, currentLang, ...popoverProps } = props;
+
+  // Helper function to generate localized URLs
+  const getLocalizedHref = (path: string) => {
+    if (currentLang === 'en') return path
+    return `/${currentLang}${path}`
+  }
+
   return (
-    <Popover {...props}>
-      <PopoverButton className="group flex items-center rounded-full bg-white/90 px-4 py-2 text-sm font-medium text-zinc-800 shadow-lg shadow-zinc-800/5 ring-1 ring-zinc-900/5 backdrop-blur-sm dark:bg-zinc-800/90 dark:text-zinc-200 dark:ring-white/10 dark:hover:ring-white/20">
-        Menu
-        <ChevronDownIcon className="ml-3 h-auto w-2 stroke-zinc-500 group-hover:stroke-zinc-700 dark:group-hover:stroke-zinc-400" />
+    <Popover {...popoverProps}>
+      <PopoverButton className="group flex items-center justify-center rounded-full bg-white/90 px-2.5 xs:px-3 py-2 min-h-[2.5rem] text-sm font-medium text-zinc-800 shadow-lg shadow-zinc-800/5 ring-1 ring-zinc-900/5 backdrop-blur-sm dark:bg-zinc-800/90 dark:text-zinc-200 dark:ring-white/10 dark:hover:ring-white/20 focus:outline-none focus:ring-2 focus:ring-teal-500/50 focus:ring-offset-0">
+        <svg className="h-4 w-4 xs:h-5 xs:w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <span className="sr-only">{t('nav.menu')}</span>
       </PopoverButton>
       <PopoverBackdrop
         transition
@@ -86,14 +84,14 @@ function MobileNavigation(
             <CloseIcon className="h-6 w-6 text-zinc-500 dark:text-zinc-400" />
           </PopoverButton>
           <h2 className="text-sm font-medium text-zinc-600 dark:text-zinc-400">
-            Navigation
+            {t('nav.navigation')}
           </h2>
         </div>
         <nav className="mt-6">
           <ul className="-my-2 divide-y divide-zinc-100 text-base text-zinc-800 dark:divide-zinc-100/5 dark:text-zinc-300">
-            <MobileNavItem href="/about">About</MobileNavItem>
-            <MobileNavItem href="/projects">Projects</MobileNavItem>
-            <MobileNavItem href="/uses">Uses</MobileNavItem>
+            <MobileNavItem href={getLocalizedHref("/about")}>{t('nav.about')}</MobileNavItem>
+            <MobileNavItem href={getLocalizedHref("/projects")}>{t('nav.projects')}</MobileNavItem>
+            <MobileNavItem href={getLocalizedHref("/uses")}>{t('nav.uses')}</MobileNavItem>
           </ul>
         </nav>
       </PopoverPanel>
@@ -133,21 +131,31 @@ function NavItem({
 function DesktopNavigation({
   currentPath,
   className,
+  t,
+  currentLang,
 }: {
   currentPath: string
   className?: string
+  t: (key: string) => string
+  currentLang: string
 }) {
+  // Helper function to generate localized URLs
+  const getLocalizedHref = (path: string) => {
+    if (currentLang === 'en') return path
+    return `/${currentLang}${path}`
+  }
+
   return (
     <nav className={className}>
       <ul className="flex rounded-full bg-white/90 px-3 text-sm font-medium text-zinc-800 shadow-lg shadow-zinc-800/5 ring-1 ring-zinc-900/5 backdrop-blur-sm dark:bg-zinc-800/90 dark:text-zinc-200 dark:ring-white/10">
-        <NavItem href="/about" isActive={currentPath === '/about'}>
-          About
+        <NavItem href={getLocalizedHref("/about")} isActive={currentPath.includes('/about')}>
+          {t('nav.about')}
         </NavItem>
-        <NavItem href="/projects" isActive={currentPath === '/projects'}>
-          Projects
+        <NavItem href={getLocalizedHref("/projects")} isActive={currentPath.includes('/projects')}>
+          {t('nav.projects')}
         </NavItem>
-        <NavItem href="/uses" isActive={currentPath === '/uses'}>
-          Uses
+        <NavItem href={getLocalizedHref("/uses")} isActive={currentPath.includes('/uses')}>
+          {t('nav.uses')}
         </NavItem>
       </ul>
     </nav>
@@ -202,19 +210,16 @@ function Avatar({
 }
 
 function ThemeToggle() {
-  const [currentTheme, setCurrentTheme] = useState<string>('system')
   const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
     setMounted(true)
-    setCurrentTheme(getThemePreference())
   }, [])
 
   const toggleTheme = () => {
     const resolvedTheme = getResolvedTheme()
     const newTheme = resolvedTheme === 'light' ? 'dark' : 'light'
     setTheme(newTheme)
-    setCurrentTheme(newTheme)
   }
 
   if (!mounted) return null
@@ -223,7 +228,7 @@ function ThemeToggle() {
     <button
       type="button"
       onClick={toggleTheme}
-      className="group rounded-full bg-white/90 px-3 py-2 shadow-lg ring-1 ring-zinc-900/5 backdrop-blur transition dark:bg-zinc-800/90 dark:ring-white/10 dark:hover:ring-white/20"
+      className="group flex items-center justify-center rounded-full bg-white/90 px-2.5 xs:px-3 py-2 min-h-[2.5rem] shadow-lg ring-1 ring-zinc-900/5 backdrop-blur transition dark:bg-zinc-800/90 dark:ring-white/10 dark:hover:ring-white/20 focus:outline-none focus:ring-2 focus:ring-teal-500/50 focus:ring-offset-0"
       aria-label={`Switch to ${getResolvedTheme() === 'light' ? 'dark' : 'light'} theme`}
     >
       <svg
@@ -232,7 +237,7 @@ function ThemeToggle() {
         strokeLinecap="round"
         strokeLinejoin="round"
         aria-hidden="true"
-        className="h-6 w-6 fill-zinc-100 stroke-zinc-500 transition group-hover:fill-zinc-200 group-hover:stroke-zinc-700 dark:hidden [@media(prefers-color-scheme:dark)]:fill-teal-50 [@media(prefers-color-scheme:dark)]:stroke-teal-500 [@media(prefers-color-scheme:dark)]:group-hover:fill-teal-50 [@media(prefers-color-scheme:dark)]:group-hover:stroke-teal-600"
+        className="h-5 w-5 xs:h-6 xs:w-6 fill-zinc-100 stroke-zinc-500 transition group-hover:fill-zinc-200 group-hover:stroke-zinc-700 dark:hidden [@media(prefers-color-scheme:dark)]:fill-teal-50 [@media(prefers-color-scheme:dark)]:stroke-teal-500 [@media(prefers-color-scheme:dark)]:group-hover:fill-teal-50 [@media(prefers-color-scheme:dark)]:group-hover:stroke-teal-600"
       >
         <path d="M8 12.25A4.25 4.25 0 0 1 12.25 8v0a4.25 4.25 0 0 1 4.25 4.25v0a4.25 4.25 0 0 1-4.25 4.25v0A4.25 4.25 0 0 1 8 12.25v0Z" />
         <path
@@ -243,7 +248,7 @@ function ThemeToggle() {
       <svg
         viewBox="0 0 24 24"
         aria-hidden="true"
-        className="hidden h-6 w-6 fill-zinc-700 stroke-zinc-500 transition dark:block [@media(prefers-color-scheme:dark)]:group-hover:stroke-zinc-400 [@media_not_(prefers-color-scheme:dark)]:fill-teal-400/10 [@media_not_(prefers-color-scheme:dark)]:stroke-teal-500"
+        className="hidden h-5 w-5 xs:h-6 xs:w-6 fill-zinc-700 stroke-zinc-500 transition dark:block [@media(prefers-color-scheme:dark)]:group-hover:stroke-zinc-400 [@media_not_(prefers-color-scheme:dark)]:fill-teal-400/10 [@media_not_(prefers-color-scheme:dark)]:stroke-teal-500"
       >
         <path
           d="M17.25 16.22a6.937 6.937 0 0 1-9.47-9.47 7.451 7.451 0 1 0 9.47 9.47ZM12.75 7C17 7 17 2.75 17 2.75S17 7 21.25 7C17 7 17 11.25 17 11.25S17 7 12.75 7Z"
@@ -263,6 +268,18 @@ export default function HeaderClient({
   let headerRef = useRef<React.ElementRef<'div'>>(null)
   let avatarRef = useRef<React.ElementRef<'div'>>(null)
   let isInitial = useRef(true)
+
+  // Get current language and translations
+  const [currentLang, setCurrentLang] = useState<string>('en')
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => {
+    setMounted(true)
+    const lang = (window as any).__CURRENT_LANG__ || 'en'
+    setCurrentLang(lang)
+  }, [])
+
+  const { t } = useTranslations(mounted ? currentLang as any : 'en')
 
   useEffect(() => {
     let downDelay = avatarRef.current?.offsetTop ?? 0
@@ -426,23 +443,34 @@ export default function HeaderClient({
                 'var(--header-inner-position)' as React.CSSProperties['position'],
             }}
           >
-            <div className="relative flex gap-4">
-              <div className="flex flex-1">
+            <div className="relative flex items-center justify-between w-full min-h-[2.5rem]">
+              {/* Left side - Avatar */}
+              <div className="flex items-center flex-shrink-0">
                 {!isHomePage && (
                   <AvatarContainer>
                     <Avatar />
                   </AvatarContainer>
                 )}
               </div>
-              <div className="flex flex-1 justify-end md:justify-center">
-                <MobileNavigation className="pointer-events-auto md:hidden" />
-                <DesktopNavigation
+
+              {/* Center - Desktop Navigation */}
+              <div className="hidden md:flex items-center justify-center flex-1 px-4">
+                {mounted && <DesktopNavigation
                   currentPath={currentPath}
-                  className="pointer-events-auto hidden md:block"
-                />
+                  className="pointer-events-auto"
+                  t={t}
+                  currentLang={currentLang}
+                />}
               </div>
-              <div className="flex justify-end md:flex-1">
-                <div className="pointer-events-auto">
+
+              {/* Mobile spacer when no avatar */}
+              <div className="flex-1 md:hidden min-w-0"></div>
+
+              {/* Right side - All controls aligned */}
+              <div className="flex items-center gap-1.5 xs:gap-2 sm:gap-3 flex-shrink-0">
+                {mounted && <MobileNavigation className="pointer-events-auto md:hidden" t={t} currentLang={currentLang} />}
+                <div className="pointer-events-auto flex items-center gap-1.5 xs:gap-2 sm:gap-3">
+                  <LanguageToggle currentPath={currentPath} />
                   <ThemeToggle />
                 </div>
               </div>
