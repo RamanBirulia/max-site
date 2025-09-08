@@ -11,7 +11,6 @@ import clsx from 'clsx'
 
 import {
   languages,
-  getCurrentLanguage,
   setStoredLanguage,
   getLocalizedUrl,
   getPathnameWithoutLang,
@@ -48,17 +47,14 @@ export default function LanguageToggle({ currentPath = '/' }: LanguageToggleProp
     setCurrentLang(newLang)
 
     const basePath = getPathnameWithoutLang(currentPath)
-    const newUrl = getLocalizedUrl(basePath, newLang)
-
-    // Navigate to new language URL
-    window.location.href = newUrl
+    window.location.href = getLocalizedUrl(basePath, newLang)
   }
 
   if (!mounted) return null
 
   return (
     <Popover className="relative">
-      <PopoverButton className="group flex items-center justify-center rounded-full bg-white/90 px-2.5 xs:px-3 py-2 min-h-[2.5rem] shadow-lg ring-1 ring-zinc-900/5 backdrop-blur transition dark:bg-zinc-800/90 dark:ring-white/10 dark:hover:ring-white/20 focus:outline-none focus:ring-2 focus:ring-teal-500/50 focus:ring-offset-0">
+      <PopoverButton className="group flex items-center justify-center rounded-full bg-white/90 px-2.5 xs:px-3 py-2 min-h-[2.5rem] shadow-lg ring-1 ring-zinc-900/5 backdrop-blur transition dark:bg-zinc-800/90 dark:ring-white/10 dark:hover:ring-white/20 focus:outline-none focus:ring-2 focus:ring-teal-500/50 dark:focus:ring-purple-500/50 focus:ring-offset-0">
         <span className="text-sm font-medium text-zinc-800 transition group-hover:text-zinc-700 dark:text-zinc-200 dark:group-hover:text-zinc-100">
           {mounted ? getLanguageCode(currentLang) : 'EN'}
         </span>
@@ -81,16 +77,16 @@ export default function LanguageToggle({ currentPath = '/' }: LanguageToggleProp
               as="button"
               onClick={() => handleLanguageChange(langCode as Language)}
               className={clsx(
-                'flex w-full items-center rounded-lg px-3 py-2 text-left text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-teal-500/50 focus:ring-offset-0',
+                'flex w-full items-center rounded-lg px-3 py-2 text-left text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-teal-500/50 dark:focus:ring-purple-500/50 focus:ring-offset-0',
                 currentLang === langCode
-                  ? 'bg-teal-500/10 text-teal-600 dark:bg-teal-400/10 dark:text-teal-400'
+                  ? 'bg-teal-500/10 text-teal-600 dark:bg-purple-400/10 dark:text-purple-400'
                   : 'text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800'
               )}
             >
               <span className="flex-1">{langName}</span>
               {currentLang === langCode && (
                 <svg
-                  className="h-4 w-4 text-teal-500 dark:text-teal-400"
+                  className="h-4 w-4 text-teal-500 dark:text-purple-400"
                   viewBox="0 0 20 20"
                   fill="currentColor"
                 >

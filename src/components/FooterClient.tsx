@@ -31,13 +31,13 @@ export default function FooterClient() {
           <ContainerInner>
             <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
               <div className="flex flex-wrap justify-center gap-x-6 gap-y-1 text-sm font-medium text-zinc-800 dark:text-zinc-200">
-                <a href={getLocalizedHref("/about")} className="transition hover:text-teal-500 dark:hover:text-teal-400">
+                <a href={getLocalizedHref("/about")} className="transition hover:text-teal-500 dark:hover:text-purple-400">
                   {t('footer.about')}
                 </a>
-                <a href={getLocalizedHref("/projects")} className="transition hover:text-teal-500 dark:hover:text-teal-400">
+                <a href={getLocalizedHref("/projects")} className="transition hover:text-teal-500 dark:hover:text-purple-400">
                   {t('footer.projects')}
                 </a>
-                <a href={getLocalizedHref("/uses")} className="transition hover:text-teal-500 dark:hover:text-teal-400">
+                <a href={getLocalizedHref("/uses")} className="transition hover:text-teal-500 dark:hover:text-purple-400">
                   {t('footer.uses')}
                 </a>
               </div>

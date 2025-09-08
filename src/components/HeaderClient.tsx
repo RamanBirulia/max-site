@@ -64,7 +64,7 @@ function MobileNavigation(
 
   return (
     <Popover {...popoverProps}>
-      <PopoverButton className="group flex items-center justify-center rounded-full bg-white/90 px-2.5 xs:px-3 py-2 min-h-[2.5rem] text-sm font-medium text-zinc-800 shadow-lg shadow-zinc-800/5 ring-1 ring-zinc-900/5 backdrop-blur-sm dark:bg-zinc-800/90 dark:text-zinc-200 dark:ring-white/10 dark:hover:ring-white/20 focus:outline-none focus:ring-2 focus:ring-teal-500/50 focus:ring-offset-0">
+      <PopoverButton className="group flex items-center justify-center rounded-full bg-white/90 px-2.5 xs:px-3 py-2 min-h-[2.5rem] text-sm font-medium text-zinc-800 shadow-lg shadow-zinc-800/5 ring-1 ring-zinc-900/5 backdrop-blur-sm dark:bg-zinc-800/90 dark:text-zinc-200 dark:ring-white/10 dark:hover:ring-white/20 focus:outline-none focus:ring-2 focus:ring-teal-500/50 dark:focus:ring-purple-500/50 focus:ring-offset-0">
         <svg className="h-4 w-4 xs:h-5 xs:w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
         </svg>
@@ -115,13 +115,13 @@ function NavItem({
         className={clsx(
           'relative block px-3 py-2 transition',
           isActive
-            ? 'text-teal-500 dark:text-teal-400'
-            : 'hover:text-teal-500 dark:hover:text-teal-400',
+            ? 'text-teal-500 dark:text-purple-400'
+            : 'hover:text-teal-500 dark:hover:text-purple-400',
         )}
       >
         {children}
         {isActive && (
-          <span className="absolute inset-x-1 -bottom-px h-px bg-gradient-to-r from-teal-500/0 via-teal-500/40 to-teal-500/0 dark:from-teal-400/0 dark:via-teal-400/40 dark:to-teal-400/0" />
+          <span className="absolute inset-x-1 -bottom-px h-px bg-gradient-to-r from-teal-500/0 via-teal-500/40 to-teal-500/0 dark:from-purple-400/0 dark:via-purple-400/40 dark:to-purple-400/0" />
         )}
       </a>
     </li>
@@ -228,7 +228,7 @@ function ThemeToggle() {
     <button
       type="button"
       onClick={toggleTheme}
-      className="group flex items-center justify-center rounded-full bg-white/90 px-2.5 xs:px-3 py-2 min-h-[2.5rem] shadow-lg ring-1 ring-zinc-900/5 backdrop-blur transition dark:bg-zinc-800/90 dark:ring-white/10 dark:hover:ring-white/20 focus:outline-none focus:ring-2 focus:ring-teal-500/50 focus:ring-offset-0"
+      className="group flex items-center justify-center rounded-full bg-white/90 px-2.5 xs:px-3 py-2 min-h-[2.5rem] shadow-lg ring-1 ring-zinc-900/5 backdrop-blur transition dark:bg-zinc-800/90 dark:ring-white/10 dark:hover:ring-white/20 focus:outline-none focus:ring-2 focus:ring-teal-500/50 dark:focus:ring-purple-500/50 focus:ring-offset-0"
       aria-label={`Switch to ${getResolvedTheme() === 'light' ? 'dark' : 'light'} theme`}
     >
       <svg
@@ -237,7 +237,7 @@ function ThemeToggle() {
         strokeLinecap="round"
         strokeLinejoin="round"
         aria-hidden="true"
-        className="h-5 w-5 xs:h-6 xs:w-6 fill-zinc-100 stroke-zinc-500 transition group-hover:fill-zinc-200 group-hover:stroke-zinc-700 dark:hidden [@media(prefers-color-scheme:dark)]:fill-teal-50 [@media(prefers-color-scheme:dark)]:stroke-teal-500 [@media(prefers-color-scheme:dark)]:group-hover:fill-teal-50 [@media(prefers-color-scheme:dark)]:group-hover:stroke-teal-600"
+        className="h-5 w-5 xs:h-6 xs:w-6 fill-zinc-100 stroke-zinc-500 transition group-hover:fill-zinc-200 group-hover:stroke-zinc-700 dark:hidden [@media(prefers-color-scheme:dark)]:fill-purple-50 [@media(prefers-color-scheme:dark)]:stroke-purple-500 [@media(prefers-color-scheme:dark)]:group-hover:fill-purple-50 [@media(prefers-color-scheme:dark)]:group-hover:stroke-purple-600"
       >
         <path d="M8 12.25A4.25 4.25 0 0 1 12.25 8v0a4.25 4.25 0 0 1 4.25 4.25v0a4.25 4.25 0 0 1-4.25 4.25v0A4.25 4.25 0 0 1 8 12.25v0Z" />
         <path
@@ -248,7 +248,7 @@ function ThemeToggle() {
       <svg
         viewBox="0 0 24 24"
         aria-hidden="true"
-        className="hidden h-5 w-5 xs:h-6 xs:w-6 fill-zinc-700 stroke-zinc-500 transition dark:block [@media(prefers-color-scheme:dark)]:group-hover:stroke-zinc-400 [@media_not_(prefers-color-scheme:dark)]:fill-teal-400/10 [@media_not_(prefers-color-scheme:dark)]:stroke-teal-500"
+        className="hidden h-5 w-5 xs:h-6 xs:w-6 fill-zinc-700 stroke-zinc-500 transition dark:block [@media(prefers-color-scheme:dark)]:group-hover:stroke-zinc-400 [@media_not_(prefers-color-scheme:dark)]:fill-teal-400/10 [@media_not_(prefers-color-scheme:dark)]:stroke-teal-500 dark:fill-purple-400/10 dark:stroke-purple-500"
       >
         <path
           d="M17.25 16.22a6.937 6.937 0 0 1-9.47-9.47 7.451 7.451 0 1 0 9.47 9.47ZM12.75 7C17 7 17 2.75 17 2.75S17 7 21.25 7C17 7 17 11.25 17 11.25S17 7 12.75 7Z"

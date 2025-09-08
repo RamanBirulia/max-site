@@ -152,8 +152,8 @@ export const themeColors = {
     secondary: 'ring-zinc-900/10 dark:ring-white/5',
   },
   accent: {
-    primary: 'text-teal-600 dark:text-teal-400',
-    hover: 'hover:text-teal-500 dark:hover:text-teal-300',
+    primary: 'text-teal-600 dark:text-purple-400',
+    hover: 'hover:text-teal-500 dark:hover:text-purple-400',
   }
 };
 
