@@ -1,0 +1,113 @@
+---
+interface Props {
+  className?: string;
+  matRotation?: number;
+  matScale?: number;
+  matOffset?: { x: number; y: number };
+}
+
+const {
+  className = '',
+  matRotation = 1,
+  matScale = 1.1,
+  matOffset = { x: -16, y: 16 }
+} = Astro.props;
+---
+
+<div class={`h-64 leather-mat-wrapper relative ${className}`}>
+  <!-- Leather mat background -->
+  <div
+    class="leather-mat absolute inset-0 z-0"
+    style={`transform: rotate(${matRotation}deg) scale(${matScale}) translate(${matOffset.x}px, ${matOffset.y}px);`}
+  ></div>
+
+  <!-- Children content -->
+  <div class="relative z-10">
+    <slot />
+  </div>
+</div>
+
+<style>
+  /* Leather mat styling */
+  .leather-mat {
+    background: linear-gradient(135deg, #8B4513 0%, #A0522D 25%, #8B4513 50%, #A0522D 75%, #8B4513 100%);
+    background-size: 20px 20px;
+    border: 3px dashed #FFFFFF;
+    border-radius: 16px;
+    box-shadow:
+      0 0 0 6px #8B4513,
+      0 8px 16px rgba(0, 0, 0, 0.2),
+      inset 0 2px 4px rgba(255, 255, 255, 0.1),
+      inset 0 -2px 4px rgba(0, 0, 0, 0.1);
+    position: relative;
+  }
+
+  .leather-mat::before {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    background: #654321;
+    border-radius: 16px;
+    z-index: -1;
+  }
+
+  .leather-mat::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 75% 75%, rgba(0, 0, 0, 0.1) 0%, transparent 50%);
+    border-radius: 16px;
+    pointer-events: none;
+  }
+
+  .leather-mat-wrapper {
+    /* Ensure proper spacing for the mat */
+    overflow: visible;
+  }
+
+  /* Responsive adjustments */
+  @media (max-width: 1023px) {
+    .leather-mat {
+      transform: rotate(0.5deg) scale(1.08) translate(-12px, 12px) !important;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .leather-mat {
+      transform: rotate(0.5deg) scale(1.06) translate(-8px, 8px) !important;
+    }
+  }
+
+  /* Dark mode enhancements */
+  :global(.dark) .leather-mat {
+    background: linear-gradient(135deg, #654321 0%, #8B4513 25%, #654321 50%, #8B4513 75%, #654321 100%);
+    box-shadow:
+      0 0 0 6px #654321,
+      0 8px 16px rgba(0, 0, 0, 0.4),
+      inset 0 2px 4px rgba(255, 255, 255, 0.05),
+      inset 0 -2px 4px rgba(0, 0, 0, 0.2);
+  }
+
+  :global(.dark) .leather-mat::before {
+    background: #4A2C17;
+  }
+
+  /* Enhanced shadows for children when hovered */
+  .leather-mat-wrapper:hover .leather-mat {
+    box-shadow:
+      0 0 0 6px #8B4513,
+      0 12px 24px rgba(0, 0, 0, 0.3),
+      inset 0 2px 4px rgba(255, 255, 255, 0.1),
+      inset 0 -2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  :global(.dark) .leather-mat-wrapper:hover .leather-mat {
+    box-shadow:
+      0 0 0 6px #654321,
+      0 12px 24px rgba(0, 0, 0, 0.5),
+      inset 0 2px 4px rgba(255, 255, 255, 0.05),
+      inset 0 -2px 4px rgba(0, 0, 0, 0.2);
+  }
+</style>

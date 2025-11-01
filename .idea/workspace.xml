@@ -4,11 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2e5bc0e1-2c3b-482e-aba1-a85f29474a9c" name="Changes" comment="Add localization support for header and about page">
+    <list default="true" id="2e5bc0e1-2c3b-482e-aba1-a85f29474a9c" name="Changes" comment="Make dark theme accent color purple">
       <change afterPath="$PROJECT_DIR$/src/components/GlowingText.astro" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dist/about/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/dist/about/index.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dist/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/dist/index.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/components/AboutDark.astro" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/AboutDark.astro" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/components/AboutLight.astro" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/AboutLight.astro" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/i18n/locales/en.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/i18n/locales/en.ts" afterDir="false" />

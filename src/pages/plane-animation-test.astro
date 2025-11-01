@@ -1,0 +1,486 @@
+---
+import Layout from '../components/Layout.astro';
+import Container from '../components/Container.astro';
+import PlaneAnimationWrapper from '../components/PlaneAnimationWrapper';
+---
+
+<Layout title="Plane Animation Test" description="Comprehensive test page for GSAP plane animation component">
+  <Container class="py-8">
+    <div class="max-w-6xl mx-auto">
+      <!-- Header -->
+      <div class="text-center mb-12">
+        <h1 class="text-4xl font-bold text-white mb-4">Plane Animation Test Page</h1>
+        <p class="text-gray-300 text-lg">
+          Comprehensive testing environment for the GSAP plane animation component
+        </p>
+      </div>
+
+      <!-- Test Controls -->
+      <div class="bg-slate-800 rounded-lg p-6 mb-8">
+        <h2 class="text-2xl font-bold text-white mb-4">Global Test Controls</h2>
+        <div class="flex flex-wrap gap-4">
+          <button id="enableDebug" class="px-4 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded transition-colors">
+            Enable Debug Mode
+          </button>
+          <button id="disableDebug" class="px-4 py-2 bg-gray-500 hover:bg-gray-600 text-white rounded transition-colors">
+            Disable Debug Mode
+          </button>
+          <button id="reloadPage" class="px-4 py-2 bg-purple-500 hover:bg-purple-600 text-white rounded transition-colors">
+            Reload Page
+          </button>
+          <button id="gsapInfo" class="px-4 py-2 bg-orange-500 hover:bg-orange-600 text-white rounded transition-colors">
+            Check GSAP Info
+          </button>
+        </div>
+      </div>
+
+      <!-- Test Cases Grid -->
+      <div class="grid gap-8">
+
+        <!-- Test Case 1: Basic Animation with Debug -->
+        <div class="bg-slate-900 rounded-lg p-6">
+          <div class="mb-4">
+            <h3 class="text-xl font-bold text-white mb-2">Test Case 1: Basic Animation (Debug Enabled)</h3>
+            <p class="text-gray-300 text-sm">AutoPlay: true, Duration: 4s, Repeat: infinite</p>
+          </div>
+          <div class="bg-slate-800 rounded-lg min-h-[400px] relative">
+            <PlaneAnimationWrapper
+              client:load
+              autoPlay={true}
+              duration={4}
+              repeat={-1}
+              debug={true}
+              className="min-h-[400px]"
+            >
+              <div class="flex items-center justify-center h-full text-white px-8">
+                <div class="text-center">
+                  <h4 class="text-2xl font-bold mb-3">Debug Mode Active</h4>
+                  <p class="text-gray-300">Watch the debug panel in the top-left corner</p>
+                  <p class="text-sm text-gray-400 mt-2">This should show detailed animation information</p>
+                </div>
+              </div>
+            </PlaneAnimationWrapper>
+          </div>
+        </div>
+
+        <!-- Test Case 2: Slow Animation -->
+        <div class="bg-slate-900 rounded-lg p-6">
+          <div class="mb-4">
+            <h3 class="text-xl font-bold text-white mb-2">Test Case 2: Slow Animation</h3>
+            <p class="text-gray-300 text-sm">AutoPlay: true, Duration: 8s, Repeat: infinite, Debug: true</p>
+          </div>
+          <div class="bg-gradient-to-br from-slate-800 to-slate-700 rounded-lg min-h-[400px] relative">
+            <PlaneAnimationWrapper
+              client:load
+              autoPlay={true}
+              duration={8}
+              repeat={-1}
+              debug={true}
+              className="min-h-[400px]"
+            >
+              <div class="flex items-center justify-center h-full text-white px-8">
+                <div class="text-center">
+                  <h4 class="text-2xl font-bold mb-3">Slow Motion Flight</h4>
+                  <p class="text-gray-300">8-second animation cycle for detailed observation</p>
+                  <div class="mt-4 grid grid-cols-2 gap-4 max-w-md">
+                    <div class="bg-white/10 p-3 rounded">
+                      <div class="text-sm font-semibold">Duration</div>
+                      <div class="text-orange-400">8 seconds</div>
+                    </div>
+                    <div class="bg-white/10 p-3 rounded">
+                      <div class="text-sm font-semibold">Repeat</div>
+                      <div class="text-pink-400">Infinite</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </PlaneAnimationWrapper>
+          </div>
+        </div>
+
+        <!-- Test Case 3: Manual Control -->
+        <div class="bg-slate-900 rounded-lg p-6">
+          <div class="mb-4">
+            <h3 class="text-xl font-bold text-white mb-2">Test Case 3: Manual Control</h3>
+            <p class="text-gray-300 text-sm">AutoPlay: false, Duration: 4s, Repeat: 3 times, Debug: true</p>
+          </div>
+          <div class="bg-slate-800 rounded-lg min-h-[400px] relative group">
+            <PlaneAnimationWrapper
+              client:load
+              autoPlay={false}
+              duration={4}
+              repeat={2}
+              debug={true}
+              className="min-h-[400px]"
+            >
+              <div class="flex items-center justify-center h-full text-white px-8">
+                <div class="text-center">
+                  <h4 class="text-2xl font-bold mb-3">Manual Control Test</h4>
+                  <p class="text-gray-300 mb-4">Animation is paused by default</p>
+                  <p class="text-sm text-gray-400 mb-4">Hover over this area to see control buttons</p>
+                  <div class="bg-blue-500/20 border border-blue-500/30 rounded-lg p-4">
+                    <p class="text-blue-300 text-sm">
+                      This will play 3 times total when started
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </PlaneAnimationWrapper>
+          </div>
+        </div>
+
+        <!-- Test Case 4: Fast Animation -->
+        <div class="bg-slate-900 rounded-lg p-6">
+          <div class="mb-4">
+            <h3 class="text-xl font-bold text-white mb-2">Test Case 4: Fast Animation</h3>
+            <p class="text-gray-300 text-sm">AutoPlay: true, Duration: 2s, Repeat: infinite, Debug: true</p>
+          </div>
+          <div class="bg-gradient-to-r from-orange-900/30 to-pink-900/30 rounded-lg min-h-[400px] relative">
+            <PlaneAnimationWrapper
+              client:load
+              autoPlay={true}
+              duration={2}
+              repeat={-1}
+              debug={true}
+              className="min-h-[400px]"
+            >
+              <div class="flex items-center justify-center h-full text-white px-8">
+                <div class="text-center">
+                  <h4 class="text-2xl font-bold mb-3">Speed Test</h4>
+                  <p class="text-gray-300">2-second rapid animation cycle</p>
+                  <div class="mt-4 text-yellow-300 text-sm">
+                    ⚡ High-speed flight path testing
+                  </div>
+                </div>
+              </div>
+            </PlaneAnimationWrapper>
+          </div>
+        </div>
+
+        <!-- Test Case 5: Single Run -->
+        <div class="bg-slate-900 rounded-lg p-6">
+          <div class="mb-4">
+            <h3 class="text-xl font-bold text-white mb-2">Test Case 5: Single Run</h3>
+            <p class="text-gray-300 text-sm">AutoPlay: true, Duration: 6s, Repeat: 0 (once only), Debug: true</p>
+          </div>
+          <div class="bg-gradient-to-br from-purple-900/40 to-blue-900/40 rounded-lg min-h-[400px] relative">
+            <PlaneAnimationWrapper
+              client:load
+              autoPlay={true}
+              duration={6}
+              repeat={0}
+              debug={true}
+              className="min-h-[400px]"
+            >
+              <div class="flex items-center justify-center h-full text-white px-8">
+                <div class="text-center">
+                  <h4 class="text-2xl font-bold mb-3">One-Time Flight</h4>
+                  <p class="text-gray-300 mb-4">Animation plays once and stops</p>
+                  <button
+                    onclick="window.location.reload()"
+                    class="px-4 py-2 bg-purple-500 hover:bg-purple-600 rounded transition-colors text-sm"
+                  >
+                    Reload to Replay
+                  </button>
+                </div>
+              </div>
+            </PlaneAnimationWrapper>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Debug Information Panel -->
+      <div class="mt-12 bg-slate-800 rounded-lg p-6">
+        <h2 class="text-2xl font-bold text-white mb-4">System Information</h2>
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="bg-slate-700 p-4 rounded-lg">
+            <h3 class="font-bold text-white mb-2">Browser Info</h3>
+            <div class="text-sm text-gray-300 space-y-1" id="browserInfo">
+              <div>Loading...</div>
+            </div>
+          </div>
+          <div class="bg-slate-700 p-4 rounded-lg">
+            <h3 class="font-bold text-white mb-2">GSAP Status</h3>
+            <div class="text-sm text-gray-300 space-y-1" id="gsapStatus">
+              <div>Checking...</div>
+            </div>
+          </div>
+          <div class="bg-slate-700 p-4 rounded-lg">
+            <h3 class="font-bold text-white mb-2">Performance</h3>
+            <div class="text-sm text-gray-300 space-y-1" id="performanceInfo">
+              <div>Measuring...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Console Output -->
+      <div class="mt-8 bg-black rounded-lg p-6">
+        <div class="flex justify-between items-center mb-4">
+          <h2 class="text-xl font-bold text-white">Console Output</h2>
+          <button id="clearConsole" class="px-3 py-1 bg-red-500 hover:bg-red-600 text-white rounded text-sm">
+            Clear
+          </button>
+        </div>
+        <div id="consoleOutput" class="font-mono text-xs text-green-400 max-h-64 overflow-y-auto bg-gray-900 p-4 rounded">
+          <div>Console ready...</div>
+        </div>
+      </div>
+
+    </div>
+  </Container>
+</Layout>
+
+<script>
+  // Extend window interface
+  declare global {
+    interface Window {
+      gsap: any;
+    }
+  }
+
+  // Global debug state
+  let debugMode = false;
+
+  // Console output capture
+  let consoleOutput;
+  let originalLog, originalError, originalWarn;
+
+  function addToConsole(message, type = 'log') {
+    if (!consoleOutput) return;
+
+    const timestamp = new Date().toLocaleTimeString();
+    const color = type === 'error' ? 'text-red-400' : type === 'warn' ? 'text-yellow-400' : 'text-green-400';
+    const div = document.createElement('div');
+    div.className = `${color} mb-1`;
+    div.textContent = `[${timestamp}] ${message}`;
+    consoleOutput.appendChild(div);
+    consoleOutput.scrollTop = consoleOutput.scrollHeight;
+  }
+
+  // Event listeners
+  document.addEventListener('DOMContentLoaded', () => {
+    consoleOutput = document.getElementById('consoleOutput');
+    originalLog = console.log;
+    originalError = console.error;
+    originalWarn = console.warn;
+
+    // Override console methods after DOM is ready
+    const newLog = function(...args) {
+      originalLog.apply(console, args);
+      addToConsole(args.join(' '), 'log');
+    };
+
+    const newError = function(...args) {
+      originalError.apply(console, args);
+      addToConsole(args.join(' '), 'error');
+    };
+
+    const newWarn = function(...args) {
+      originalWarn.apply(console, args);
+      addToConsole(args.join(' '), 'warn');
+    };
+
+    // Safely assign new console methods
+    try {
+      Object.defineProperty(console, 'log', { value: newLog, writable: true });
+      Object.defineProperty(console, 'error', { value: newError, writable: true });
+      Object.defineProperty(console, 'warn', { value: newWarn, writable: true });
+    } catch (e) {
+      // If we can't override console, just use original
+      originalLog('Could not override console methods');
+    }
+
+    console.log('Test page loaded');
+
+    // Button event listeners
+    const enableDebugBtn = document.getElementById('enableDebug');
+    if (enableDebugBtn) {
+      enableDebugBtn.addEventListener('click', () => {
+        debugMode = true;
+        console.log('Debug mode enabled');
+      });
+    }
+
+    const disableDebugBtn = document.getElementById('disableDebug');
+    if (disableDebugBtn) {
+      disableDebugBtn.addEventListener('click', () => {
+        debugMode = false;
+        console.log('Debug mode disabled');
+      });
+    }
+
+    const reloadPageBtn = document.getElementById('reloadPage');
+    if (reloadPageBtn) {
+      reloadPageBtn.addEventListener('click', () => {
+        window.location.reload();
+      });
+    }
+
+    const gsapInfoBtn = document.getElementById('gsapInfo');
+    if (gsapInfoBtn) {
+      gsapInfoBtn.addEventListener('click', () => {
+        checkGSAPInfo();
+      });
+    }
+
+    const clearConsoleBtn = document.getElementById('clearConsole');
+    if (clearConsoleBtn) {
+      clearConsoleBtn.addEventListener('click', () => {
+        if (consoleOutput) {
+          consoleOutput.innerHTML = '<div class="text-green-400">Console cleared...</div>';
+        }
+      });
+    }
+
+    // Initialize system info
+    updateSystemInfo();
+  });
+
+  function checkGSAPInfo() {
+    console.log('=== GSAP Information ===');
+
+    if (typeof window !== 'undefined' && window.gsap) {
+      const gsapInstance = window.gsap;
+      console.log('✅ GSAP is available');
+      console.log('GSAP version:', gsapInstance.version);
+      console.log('Registered plugins:', Object.keys(gsapInstance.plugins || {}));
+
+      // Check specific plugins
+      const motionPath = gsapInstance.plugins && gsapInstance.plugins.MotionPathPlugin;
+      const drawSVG = gsapInstance.plugins && gsapInstance.plugins.DrawSVGPlugin;
+
+      console.log('MotionPathPlugin:', motionPath ? '✅ Available' : '❌ Missing');
+      console.log('DrawSVGPlugin:', drawSVG ? '✅ Available' : '❌ Missing');
+
+      if (motionPath) {
+        console.log('MotionPathPlugin version:', motionPath.version || 'Unknown');
+      }
+      if (drawSVG) {
+        console.log('DrawSVGPlugin version:', drawSVG.version || 'Unknown');
+      }
+    } else {
+      console.error('❌ GSAP is not available');
+    }
+  }
+
+  function updateSystemInfo() {
+    // Browser info
+    const browserInfo = document.getElementById('browserInfo');
+    if (browserInfo) {
+      browserInfo.innerHTML = `
+        <div>User Agent: ${navigator.userAgent.slice(0, 50)}...</div>
+        <div>Platform: ${navigator.platform}</div>
+        <div>Language: ${navigator.language}</div>
+        <div>Cookies: ${navigator.cookieEnabled ? 'Enabled' : 'Disabled'}</div>
+        <div>Online: ${navigator.onLine ? 'Yes' : 'No'}</div>
+      `;
+    }
+
+    // GSAP status
+    const gsapStatus = document.getElementById('gsapStatus');
+    if (gsapStatus) {
+      const gsapInstance = window.gsap;
+      const gsapAvailable = typeof gsapInstance !== 'undefined';
+      const motionPathAvailable = gsapAvailable && gsapInstance.plugins && gsapInstance.plugins.MotionPathPlugin;
+      const drawSVGAvailable = gsapAvailable && gsapInstance.plugins && gsapInstance.plugins.DrawSVGPlugin;
+
+      gsapStatus.innerHTML = `
+        <div>GSAP: ${gsapAvailable ? '✅ Loaded' : '❌ Missing'}</div>
+        <div>Version: ${gsapAvailable ? gsapInstance.version : 'N/A'}</div>
+        <div>MotionPath: ${motionPathAvailable ? '✅' : '❌'}</div>
+        <div>DrawSVG: ${drawSVGAvailable ? '✅' : '❌'}</div>
+        <div>Plugins: ${gsapAvailable && gsapInstance.plugins ? Object.keys(gsapInstance.plugins).length : 0}</div>
+      `;
+    }
+
+    // Performance info
+    const performanceInfo = document.getElementById('performanceInfo');
+    if (performanceInfo && typeof performance !== 'undefined') {
+      const memory = performance.memory;
+      performanceInfo.innerHTML = `
+        <div>Memory Used: ${memory ? Math.round(memory.usedJSHeapSize / 1024 / 1024) + 'MB' : 'N/A'}</div>
+        <div>Memory Limit: ${memory ? Math.round(memory.jsHeapSizeLimit / 1024 / 1024) + 'MB' : 'N/A'}</div>
+        <div>Navigation: ${Math.round(performance.now())}ms</div>
+        <div>Connection: ${navigator.connection ? navigator.connection.effectiveType : 'Unknown'}</div>
+      `;
+    }
+  }
+
+  // Update performance info periodically
+  setInterval(updateSystemInfo, 5000);
+
+  // Log when GSAP becomes available
+  function checkGSAP() {
+    if (typeof window !== 'undefined' && window.gsap) {
+      console.log('🎉 GSAP is now available!');
+      checkGSAPInfo();
+    } else {
+      setTimeout(checkGSAP, 100);
+    }
+  }
+
+  checkGSAP();
+</script>
+
+<style>
+  body {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    min-height: 100vh;
+  }
+
+  /* Debug console styling */
+  #consoleOutput {
+    font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+  }
+
+  /* Animation container hover effects */
+  .group:hover .absolute.bottom-4.right-4 {
+    opacity: 1;
+  }
+
+  /* Status indicators */
+  .bg-slate-700 {
+    transition: all 0.3s ease;
+  }
+
+  .bg-slate-700:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  }
+
+  /* Responsive adjustments */
+  @media (max-width: 768px) {
+    .grid.md\\:grid-cols-3 {
+      grid-template-columns: 1fr;
+    }
+
+    .flex.flex-wrap.gap-4 {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .flex.flex-wrap.gap-4 > button {
+      width: 100%;
+    }
+  }
+
+  /* Custom scrollbar for console */
+  #consoleOutput::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  #consoleOutput::-webkit-scrollbar-track {
+    background: #1f2937;
+  }
+
+  #consoleOutput::-webkit-scrollbar-thumb {
+    background: #4b5563;
+    border-radius: 4px;
+  }
+
+  #consoleOutput::-webkit-scrollbar-thumb:hover {
+    background: #6b7280;
+  }
+</style>
